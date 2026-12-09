@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>나트랑 여행 지갑</title>
+<meta name="claude:search" content="베트남 나트랑 여행을 위한 한 페이지 여행 지갑. 항공권, 숙소 예약확인서 등 여행 서류를 종류별 칼럼으로 모아 버튼 하나로 열 수 있고, 알리부 리조트와 퓨전 리조트 깜란 정보 링크, 환율 API로 매일 갱신되는 베트남 동·원화 환율 계산기가 있다. 흰 바탕의 깔끔한 모바일 앱 스타일로, 휴대폰에서는 하단 탭바로 이동한다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* VOICE: 깔끔하고 가벼운 여행 앱 — 현지에서 한 손으로 쓰는 도구
+   IDEA: 휴대폰 지갑 앱 속 탑승권과 바우처
+   PICTURE: 이미지 없이 제목과 요약 숫자만 두는 담백한 첫 화면
+   COLOUR and TYPE: 흰 바탕·옅은 회색 면, 잉크 #191f28, 바다 블루 #3182f6, 청록 그라데이션 / Pretendard
+   LAYOUT: 상단 탭 → 히어로 카드 → 서류 3칼럼 → 리조트 2장 → 환율 계산기 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--sf:light-dark(#f2f4f6,#1a2027);--ink:light-dark(#191f28,#eef1f4);--mute:light-dark(#6b7684,#9aa4b0);--line:light-dark(#e5e8eb,#2a323b);--blue:#3182f6;--blue-s:light-dark(#e8f3ff,#17304f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}section{padding:56px 0 8px}html{scroll-padding-top:72px;scroll-behavior:smooth}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 6px;font-weight:700}.lede{color:var(--mute);margin:0 0 24px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:0;font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;background:var(--blue);color:#fff;transition:filter .15s}.btn:hover{filter:brightness(.95)}
+.btn.soft{background:var(--blue-s);color:var(--blue)}.btn.gray{background:var(--sf);color:var(--ink)}.btn[aria-disabled=true]{background:var(--sf);color:var(--mute);cursor:default;filter:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+/* 모바일: 하단 탭바, 촘촘한 간격, 엄지로 누르기 쉬운 버튼 */
+.tabbar{display:none}
+@media(max-width:640px){
+  body{font-size:15px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .nav{display:none}
+  section{padding:36px 0 4px}h2{font-size:21px}.lede{font-size:14px;margin-bottom:16px}
+  .hero{padding-top:calc(20px + env(safe-area-inset-top))}
+  .hcard{padding:4px 0}.hcard h1{font-size:30px}.hcard p{font-size:14px}
+  .stats{gap:8px;margin-top:18px}.stat{padding:12px 14px;border-radius:14px}.stat b{font-size:15px;white-space:normal}
+  .col{padding:14px;border-radius:18px}.doc{padding:10px 10px 10px 12px}.doc .ic{width:36px;height:36px;border-radius:10px}
+  .doc .btn{min-height:44px}
+  .rs{border-radius:20px}.rs .cover{height:116px;padding:16px}.rs h3{font-size:20px}.rs .body{padding:16px;gap:14px}
+  .rs ul{font-size:14px}.rs dl{grid-template-columns:1fr;gap:2px;padding:12px 14px}.rs dd{margin-bottom:6px}.rs dd:last-child{margin-bottom:0}
+  .links .btn{min-height:48px}
+  .panel,.rate{padding:16px;border-radius:20px}.field{padding:12px 14px}.field input{font-size:28px}
+  .quick{flex-wrap:nowrap;overflow-x:auto;margin:6px -16px 0;padding:0 16px 4px;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}
+  .quick button{flex:none;min-height:40px}
+  .ovr .btn{flex:1}.rate .btn.naver{min-height:48px}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;text-decoration:none;color:var(--mute);font-size:12px;font-weight:600;border-radius:12px}
+  .tabbar a.on{color:var(--blue)}.tabbar svg{width:22px;height:22px}
+}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:4px;height:60px}
+.nav b{font-size:17px;margin-right:auto}
+.nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px}.nav a:hover{background:var(--sf);color:var(--ink)}
+@media(max-width:420px){.nav b{display:none}.nav .wrap{justify-content:space-between}}
+</style>
+<nav class="nav"><div class="wrap"><b>나트랑</b><a href="#docs">서류</a><a href="#resorts">숙소</a><a href="#talk">회화</a><a href="#fx">환율</a></div></nav>
+
+<style>
+.hero{padding-top:28px}
+.hcard{padding:12px 0 8px}
+.hcard .eyebrow{font-size:14px;font-weight:600;color:var(--blue);margin:0 0 6px}
+.hcard h1{font-size:clamp(34px,5vw,48px);line-height:1.1;margin:0 0 10px;font-weight:800;letter-spacing:-.03em}
+.hcard p{margin:0;max-width:32em;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.stat{background:var(--sf);border-radius:16px;padding:14px 16px}
+.stat small{display:block;color:var(--mute);font-size:13px}.stat b{font-size:17px;white-space:nowrap}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="hcard">
+    <p class="eyebrow">Vietnam · Nha Trang</p>
+    <h1>나트랑 여행 지갑</h1>
+    <p>항공권과 숙소 확인서, 리조트 정보, 동↔원 환율을 한 화면에서.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>도착 공항</small><b>깜란 CXR</b></div>
+    <div class="stat"><small>시차</small><b>한국보다 2시간 늦음</b></div>
+    <div class="stat"><small>통화</small><b>베트남 동 ₫</b></div>
+    <div class="stat"><small>오늘 1만동</small><b id="heroRate">—</b></div>
+  </div>
+</div></header>
+
+<style>
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.col{background:var(--sf);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.col h3{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.col h3 span{font-size:13px;font-weight:600;color:var(--mute);background:var(--bg);padding:2px 10px;border-radius:99px}
+.doc{background:var(--bg);border-radius:14px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:12px}
+.doc .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--blue-s);color:var(--blue)}
+.doc .ic.off{background:var(--sf);color:var(--mute)}
+.doc .tx{flex:1}.doc .t{font-weight:600;margin:0;font-size:15px}.doc .s{color:var(--mute);font-size:13px;margin:0}
+.doc .btn{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px;flex:none}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:860px){.docs{grid-template-columns:1fr}}
+</style>
+<style>
+.sync{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;font-size:13px;color:var(--mute)}
+.sync .st{display:flex;align-items:center;gap:8px;margin-right:auto}
+.sync .btn{min-height:36px;padding:0 12px;font-size:13px;border-radius:10px}
+.new{font-style:normal;font-size:10px;font-weight:800;background:var(--blue);color:#fff;border-radius:6px;padding:2px 5px;vertical-align:2px}
+.empty{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.embed{width:100%;height:440px;border:1px solid var(--line);border-radius:20px;background:var(--bg)}
+</style>
+<section id="docs"><div class="wrap">
+  <h2>여행 서류</h2>
+  <p class="lede" id="docLede">파일을 보내주시면 각 칸에 연결해 ‘열기’ 한 번으로 바로 열리게 합니다.</p>
+  <div class="sync" id="sync" hidden><span class="st"><span class="dot warn" id="sdot"></span><span id="stxt"></span></span><button class="btn gray" id="sref" type="button">새로고침</button><a class="btn soft" id="sopen" target="_blank" rel="noopener">Drive 폴더 열기</a></div>
+  <div class="docs" id="docGrid"></div>
+  <p class="note" id="docNote">지금은 파일 연결 전 상태입니다. 칼럼과 항목은 원하는 대로 바꿀 수 있어요.</p>
+</div></section>
+
+<style>
+.resorts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rs{border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.rs .cover{height:150px;position:relative;padding:20px;display:flex;align-items:flex-end;color:#fff}
+.rs .cover svg{position:absolute;inset:0;width:100%;height:100%}
+.rs .cover div{position:relative}
+.rs .tag{display:inline-block;font-size:12px;font-weight:600;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.rs h3{margin:0;font-size:22px;line-height:1.2}.rs .en{margin:0;font-size:13px;opacity:.85}
+.rs .body{padding:20px;display:grid;gap:16px;flex:1}
+.rs ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.rs li{padding-left:18px;position:relative}.rs li::before{content:"";position:absolute;left:2px;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.rs dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:14px;background:var(--sf);border-radius:14px;padding:14px 16px}
+.rs dt{color:var(--mute)}.rs dd{margin:0;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links .btn{flex:1}
+@media(max-width:760px){.resorts{grid-template-columns:1fr}}
+</style>
+<section id="resorts"><div class="wrap">
+  <h2>숙소 안내</h2>
+  <p class="lede">알리부는 나트랑 시내 북쪽, 퓨전은 공항 가까운 깜란 반도에 있어 차로 1시간쯤 떨어져 있습니다.</p>
+  <div class="resorts" id="resortGrid"></div>
+  <p class="note">호텔 예약 사이트와 리조트 안내를 바탕으로 정리했습니다. 체크인 시간 등은 예약확인서가 우선입니다.</p>
+</div></section>
+
+<style>
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px;align-items:stretch}
+.panel{background:var(--sf);border-radius:24px;padding:22px;display:grid;gap:10px;align-content:start}
+.field{background:var(--bg);border-radius:16px;padding:14px 18px;border:2px solid transparent;transition:border-color .15s}
+.field:focus-within{border-color:var(--blue)}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.field .row{display:flex;align-items:baseline;gap:8px}
+.field input{flex:1;border:0;background:transparent;color:var(--ink);font:700 clamp(26px,3.4vw,34px)/1.2 inherit;font-family:inherit;padding:4px 0;outline:none;width:100%;letter-spacing:-.02em}
+.field .cur{font-weight:700;color:var(--mute);white-space:nowrap}
+.mid{display:flex;justify-content:center;margin:-4px 0}
+.mid button{width:40px;height:40px;border-radius:50%;border:4px solid var(--sf);background:var(--bg);color:var(--mute);font-size:16px;cursor:pointer}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quick button{min-height:38px;padding:0 14px;border-radius:99px;border:0;background:var(--bg);color:var(--ink);font:600 14px inherit;font-family:inherit;cursor:pointer}
+.quick button:hover{color:var(--blue)}
+.tip{font-size:13px;color:var(--mute);margin:6px 0 0}
+.rate{border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:14px;align-content:start}
+.rate .src{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:#20c997;flex:none}.dot.warn{background:#ff9f0a}
+.rate .big{font-size:clamp(30px,4vw,40px);font-weight:800;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.rate .big small{font-size:16px;font-weight:600;color:var(--mute)}
+.ovr{display:flex;gap:8px;flex-wrap:wrap}
+.ovr .inp{flex:1;min-width:150px;display:flex;align-items:center;background:var(--sf);border-radius:12px;padding:0 12px;border:2px solid transparent}
+.ovr .inp:focus-within{border-color:var(--blue)}
+.ovr input{flex:1;width:100%;border:0;background:transparent;color:var(--ink);font:600 16px inherit;font-family:inherit;padding:10px 0;outline:none}
+.ovr .inp span{font-size:13px;color:var(--mute);white-space:nowrap}
+.cheat{width:100%;border-collapse:collapse;font-size:14px}
+.cheat td{padding:8px 0;border-top:1px solid var(--line)}.cheat td:last-child{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.btn.naver{background:#03c75a}
+@media(max-width:820px){.fx{grid-template-columns:1fr}}
+</style>
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:0;background:var(--sf);color:var(--ink);font:600 14px inherit;font-family:inherit;cursor:pointer}
+.chips button.on{background:var(--blue);color:#fff}
+.phr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.phr button{display:block;width:100%;text-align:left;background:var(--sf);border:0;border-radius:16px;padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer}
+.phr button:hover{outline:2px solid var(--blue-s)}
+.phr .k{display:block;font-weight:700}.phr .v{display:block;font-size:17px;color:var(--blue);margin-top:2px;font-weight:600}.phr .p{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+dialog#big{width:min(92vw,520px);border:0;border-radius:24px;padding:28px 22px;background:var(--bg);color:var(--ink);text-align:center}
+dialog#big::backdrop{background:rgba(0,0,0,.55)}
+#big .bk{margin:0 0 14px;color:var(--mute);font-weight:600}#big .bv{margin:0;font-size:clamp(30px,9vw,44px);font-weight:800;line-height:1.25;letter-spacing:-.02em}#big .bp{margin:10px 0 22px;color:var(--mute)}
+@media(max-width:640px){.phr{grid-template-columns:1fr}}
+</style>
+<section id="talk"><div class="wrap">
+  <h2>여행 회화</h2>
+  <p class="lede">문장을 누르면 큰 글씨로 떠서, 현지 직원에게 화면을 보여주기만 해도 돼요.</p>
+  <div class="chips" id="talkTabs"></div>
+  <div class="phr" id="talkList"></div>
+  <p class="note">한글 발음은 비슷하게 옮긴 것이라 성조까지 같지는 않아요. 안 통하면 베트남어 글자를 보여주세요.</p>
+</div></section>
+<dialog id="big"><p class="bk" id="bigKo"></p><p class="bv" id="bigVi" lang="vi"></p><p class="bp" id="bigPr"></p><button class="btn" id="bigX" type="button">닫기</button></dialog>
+<section id="fx"><div class="wrap">
+  <h2>환율 계산기</h2>
+  <p class="lede">환율 API에서 매일 갱신되는 시세로 계산합니다. 어느 칸에 입력해도 반대편이 바로 바뀌어요.</p>
+  <div class="fx">
+    <div class="panel">
+      <div class="field"><label for="vnd">베트남 동</label><div class="row"><input id="vnd" inputmode="numeric" autocomplete="off" value="100,000"><span class="cur">₫</span></div></div>
+      <div class="mid"><button id="clear" aria-label="입력 지우기">⇅</button></div>
+      <div class="field"><label for="krw">한국 원</label><div class="row"><input id="krw" inputmode="numeric" autocomplete="off"><span class="cur">원</span></div></div>
+      <div class="quick" id="quick"></div>
+      <p class="tip">현지 암산 요령: 동 ÷ 20 ≈ 원 (100,000동 ≈ 5,000원)</p>
+    </div>
+    <div class="rate">
+      <div class="src"><span class="dot" id="dot"></span><span id="src">환율 불러오는 중…</span><button class="btn gray" id="retry" type="button" hidden style="margin-left:auto;min-height:32px;padding:0 12px;font-size:12px">다시 시도</button></div>
+      <div class="big" id="rateBig">—</div>
+      <table class="cheat" id="cheat"></table>
+      <div class="ovr">
+        <div class="inp"><input id="rate" inputmode="decimal" placeholder="직접 입력" aria-label="100동당 원 직접 입력"><span>원/100동</span></div>
+        <button class="btn gray" id="reset">API 값으로</button>
+      </div>
+      <a class="btn naver" href="https://search.naver.com/search.naver?query=%EB%B2%A0%ED%8A%B8%EB%82%A8+%EB%8F%99+%ED%99%98%EC%9C%A8" target="_blank" rel="noopener">네이버 환율로 비교하기</a>
+    </div>
+  </div>
+  <p class="note">시세 출처: fawazahmed0 Currency API(매일 갱신되는 국제 기준 시세). 은행·환전소 실제 환전율과는 차이가 있습니다.</p>
+</div></section>
+<div style="height:56px"></div>
+<nav class="tabbar" aria-label="바로가기">
+  <a href="#docs" data-s="docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>서류</a>
+  <a href="#resorts" data-s="resorts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5"/></svg>숙소</a>
+  <a href="#talk" data-s="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>회화</a>
+  <a href="#fx" data-s="fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/></svg>환율</a>
+</nav>
+
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const FILE_IC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
+const PLANE_IC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-6-20-6 4 6z"/><path d="M6 10h8"/></svg>';
+
+const DOCS = [
+  {cat:"항공권", ic:PLANE_IC, items:[{t:"가는 편 e-티켓", s:"인천 → 깜란", file:null},{t:"오는 편 e-티켓", s:"깜란 → 인천", file:null}]},
+  {cat:"예약확인서", ic:FILE_IC, items:[{t:"알리부 리조트", s:"바우처 · 확인 메일", file:null},{t:"퓨전 리조트 깜란", s:"바우처 · 확인 메일", file:null}]},
+  {cat:"기타서류", ic:FILE_IC, items:[{t:"여행자 보험", s:"보험증권", file:null},{t:"픽업 · 투어 예약", s:"공항 픽업, 호핑투어 등", file:null}]}
+];
+/* ===== 구글 드라이브 연동 =====
+   folderId만 넣으면 폴더를 그대로 보여주고, apiKey까지 넣으면 하위 폴더별 칼럼으로 자동 정리합니다. */
+const DRIVE = {
+  apiKey: "",    // Google Cloud에서 발급한 API 키 (Drive API 사용, 읽기 전용)
+  folderId: "11pAI1Xn2JgNsvpIaMWjuPYfgsb-iLyVO"   // drive.google.com/drive/folders/ 뒤의 ID (링크 공유 폴더)
+};
+const FOLDER = "application/vnd.google-apps.folder", DKEY = "nt-drive-cache";
+const driveLink = u => { const m = String(u || "").match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/); return m ? `https://drive.google.com/file/d/${m[1] || m[2]}/view` : u; };
+const staticCols = () => DOCS.map(c => ({cat:c.cat, ic:c.ic, items:c.items.map(i => ({t:i.t, s:i.s, url:i.file ? driveLink(i.file) : null}))}));
+function renderDocs(cols) {
+  $("docGrid").innerHTML = cols.map(c => `<div class="col"><h3>${esc(c.cat)}<span>${c.items.filter(i=>i.url).length}/${c.items.length}</span></h3>${c.items.length ? c.items.map(i => `
+  <div class="doc"><div class="ic ${i.url?'':'off'}">${c.ic || FILE_IC}</div><div class="tx"><p class="t">${esc(i.t)}${i.fresh?' <em class="new">NEW</em>':''}</p><p class="s">${esc(i.s)}</p></div>
+  ${i.url ? `<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">열기</a>` : `<span class="btn" aria-disabled="true">대기</span>`}</div>`).join("") : `<p class="empty">폴더가 비어 있어요</p>`}</div>`).join("");
+}
+const kind = m => m === "application/pdf" ? "PDF" : /^image\//.test(m) ? "이미지" : /document/.test(m) ? "문서" : /spreadsheet/.test(m) ? "스프레드시트" : "파일";
+const toItem = f => { const d = new Date(f.modifiedTime); return {t:f.name.replace(/\.[^.]+$/, ""), s:`${kind(f.mimeType)} · ${d.getMonth()+1}/${d.getDate()} 수정`, url:f.webViewLink || `https://drive.google.com/file/d/${f.id}/view`, fresh:Date.now() - d < 864e5}; };
+const hm = t => { const d = new Date(t); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); };
+const setSync = (txt, ok) => { $("stxt").textContent = txt; $("sdot").className = "dot" + (ok ? "" : " warn"); };
+const gl = q => getJSON(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=${encodeURIComponent("files(id,name,mimeType,modifiedTime,webViewLink)")}&orderBy=name&pageSize=100&key=${DRIVE.apiKey}`, 8000).then(d => d.files || []);
+let driveBusy = false, driveAt = 0;
+async function loadDrive() {
+  if (driveBusy) return; driveBusy = true; setSync("드라이브에서 불러오는 중…", false);
+  try {
+    const top = await gl(`'${DRIVE.folderId}' in parents and trashed=false`);
+    const cols = await Promise.all(top.filter(f => f.mimeType === FOLDER).map(async d => ({cat:d.name, items:(await gl(`'${d.id}' in parents and trashed=false and mimeType!='${FOLDER}'`)).map(toItem)})));
+    const loose = top.filter(f => f.mimeType !== FOLDER).map(toItem);
+    if (loose.length) { const o = cols.find(c => c.cat === "기타서류"); o ? o.items.push(...loose) : cols.push({cat:"기타서류", items:loose}); }
+    const ord = DOCS.map(c => c.cat), at = c => ord.indexOf(c.cat) < 0 ? 99 : ord.indexOf(c.cat);
+    cols.sort((a, b) => at(a) - at(b));
+    try { localStorage.setItem(DKEY, JSON.stringify({t:Date.now(), cols})); } catch(e) {}
+    renderDocs(cols); driveAt = Date.now(); setSync(`드라이브 연동 중 · ${hm(driveAt)} 갱신`, true);
+  } catch(e) {
+    let c = null; try { c = JSON.parse(localStorage.getItem(DKEY) || "null"); } catch(_) {}
+    if (c) { renderDocs(c.cols); setSync(`연결 안 됨 · ${hm(c.t)} 저장본`, false); } else { renderDocs(staticCols()); setSync("드라이브에 연결하지 못했어요. 폴더 공유 설정과 키를 확인해 주세요.", false); }
+  }
+  driveBusy = false;
+}
+if (DRIVE.folderId) {
+  $("sync").hidden = false; $("sopen").href = `https://drive.google.com/drive/folders/${DRIVE.folderId}`;
+  if (DRIVE.apiKey) {
+    $("docLede").textContent = "공유 드라이브 폴더에 파일을 올리면 이 화면에 바로 나타납니다. 하위 폴더 이름이 칼럼 이름이 돼요.";
+    $("docNote").textContent = "1분마다, 그리고 화면으로 돌아올 때마다 자동으로 새로고침됩니다. 연결이 끊기면 마지막으로 본 목록을 보여줘요.";
+    $("sref").addEventListener("click", loadDrive);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - driveAt > 15000) loadDrive(); });
+    setInterval(() => { if (!document.hidden) loadDrive(); }, 60000);
+    renderDocs(staticCols()); loadDrive();
+  } else {
+    $("docLede").textContent = "공유 드라이브 폴더의 파일이 실시간으로 그대로 보입니다.";
+    $("docNote").textContent = "API 키를 넣으면 서류를 칼럼별로 정리해서 보여줄 수 있어요.";
+    $("sync").querySelector(".st").hidden = true; $("sref").hidden = true;
+    $("docGrid").outerHTML = `<iframe class="embed" title="공유 드라이브 폴더" loading="lazy" src="https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(DRIVE.folderId)}#list"></iframe>`;
+  }
+} else { renderDocs(staticCols()); }
+
+const cover = (a, b, id) => `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="150" fill="url(#${id})"/><circle cx="330" cy="40" r="60" fill="#fff" opacity=".14"/><g fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"><path d="M-10 92 C80 80 160 104 250 90 S380 78 410 92"/><path d="M-10 112 C90 98 170 124 260 108 S380 96 410 112" opacity=".6"/></g><rect width="400" height="150" fill="url(#${id}s)"/></svg>`;
+const RESORTS = [
+  {name:"알리부 리조트", en:"Alibu Resort Nha Trang", tag:"나트랑 북부 · 혼쫑", c:["#4fd1c5","#0f7c8c"],
+   pts:["2019년 개장, 객실 105개의 비치프런트 리조트","야외 수영장 2곳 · 전용 해변 · 스파","혼쫑 곶·포나가르 참탑까지 차로 10분 안팎","야시장·담 시장까지 차로 10~15분"],
+   info:[["주소","Pham Van Dong St, 나트랑"],["공항","깜란 공항에서 차로 약 1시간 10분"],["체크인/아웃","14:00 / 12:00"]],
+   links:[["상세 정보","https://www.trip.com/hotels/nha-trang-hotel-detail-48960442/alibu-resort/"],["지도","https://www.google.com/maps/search/?api=1&query=Alibu+Resort+Nha+Trang"]]},
+  {name:"퓨전 리조트 깜란", en:"Fusion Resort Cam Ranh", tag:"깜란 반도 · 바이다이 해변", c:["#7aa7ff","#3d4fd6"],
+   pts:["숙박에 스파 트리트먼트가 포함되는 올 스파 인클루시브","약 14헥타르 모래 언덕 위, 대부분 객실이 바다 전망","풀빌라·스위트 위주, 수영장 2곳과 키즈클럽","깜란 공항에서 가까워 이동이 편함"],
+   info:[["주소","Lot D10B, Nguyen Tat Thanh St, 깜란"],["공항","깜란 공항에서 차로 약 15분"],["시내","나트랑 야시장까지 차로 40~50분"]],
+   links:[["공식 홈페이지","https://fusionresorts.com/camranh/"],["지도","https://www.google.com/maps/search/?api=1&query=Fusion+Resort+Cam+Ranh"]]}
+];
+$("resortGrid").innerHTML = RESORTS.map((r, k) => `
+  <article class="rs"><div class="cover">${cover(r.c[0], r.c[1], "rc"+k)}<div><span class="tag">${esc(r.tag)}</span><h3>${esc(r.name)}</h3><p class="en">${esc(r.en)}</p></div></div>
+  <div class="body"><ul>${r.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+  <dl>${r.info.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+  <div class="links">${r.links.map(([l,u],i) => `<a class="btn ${i?'gray':'soft'}" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div></div></article>`).join("");
+
+/* 환율: ① 환율 API 직접 호출 → ② 매일 API에서 받아 저장한 rate.json → ③ 내장 기본값 */
+const APIS = ["https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/vnd.min.json",
+              "https://latest.currency-api.pages.dev/v1/currencies/vnd.min.json"];
+const FALLBACK = {r:5.07, date:"2026-12-08"};
+const KEY = "nt-rate-ovr";
+let api = null, ovr = null, rate = FALLBACK.r;
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.r > 0) ovr = s; } catch(e) {}
+const vnd = $("vnd"), krw = $("krw"), rateIn = $("rate");
+const num = s => Number(String(s).replace(/[^\d.]/g, "")) || 0;
+const fmt = n => Math.round(n).toLocaleString("ko-KR");
+let last = "vnd";
+function calc() {
+  if (last === "vnd") { const v = num(vnd.value); krw.value = v ? fmt(v * rate / 100) : ""; }
+  else { const k = num(krw.value); vnd.value = k ? fmt(k / rate * 100) : ""; }
+}
+function render() {
+  const cur = ovr || api || {r:FALLBACK.r, date:FALLBACK.date, how:"기본값"};
+  rate = cur.r;
+  $("rateBig").innerHTML = `${esc(rate.toFixed(2))}원 <small>/ 100동</small>`;
+  $("heroRate").textContent = fmt(rate * 100) + "원";
+  $("src").textContent = ovr ? `직접 입력한 환율 · ${ovr.when}` : api ? `${api.how} · ${api.date} 기준 시세` : `연결 실패 · ${FALLBACK.date} 기본값 사용 중`;
+  $("dot").className = "dot" + (api && !ovr ? "" : " warn"); $("retry").hidden = !!api;
+  rateIn.value = ovr ? ovr.r : "";
+  $("reset").style.display = ovr ? "" : "none";
+  $("cheat").innerHTML = [10000, 50000, 100000, 500000, 1000000].map(v => `<tr><td>${fmt(v)}동</td><td>${fmt(v * rate / 100)}원</td></tr>`).join("");
+  calc();
+}
+async function getJSON(u, ms) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(u, {signal:c.signal, cache:"no-store"}); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(t); }
+}
+const SRC = [
+  [APIS[0], d => d.vnd && d.vnd.krw * 100],
+  [APIS[1], d => d.vnd && d.vnd.krw * 100],
+  ["https://open.er-api.com/v6/latest/VND", d => d.rates && d.rates.KRW * 100]
+];
+const dateOf = d => d.date ? String(d.date) : d.time_last_update_unix ? new Date(d.time_last_update_unix * 1000).toISOString().slice(0, 10) : "오늘";
+async function loadRate() {
+  $("src").textContent = "환율 불러오는 중…"; $("retry").hidden = true;
+  try {
+    api = await Promise.any(SRC.map(async ([u, f]) => { const d = await getJSON(u, 8000), r = f(d); if (!(r > 0)) throw 0; return {r, date:dateOf(d), how:"환율 API 실시간"}; }));
+    return render();
+  } catch(e) {}
+  try { const d = await getJSON("rate.json", 4000); if (d && d.krw_per_100vnd > 0) { api = {r:+d.krw_per_100vnd, date:String(d.date), how:"환율 API 일일 갱신"}; return render(); } } catch(e) {}
+  render();
+}
+$("retry").addEventListener("click", loadRate);
+window.addEventListener("online", () => { if (!api) loadRate(); });
+function live(el, which) {
+  el.addEventListener("input", () => {
+    const pos = el.value.length - el.selectionStart;
+    const n = num(el.value); el.value = n ? fmt(n) : "";
+    try { el.setSelectionRange(el.value.length - pos, el.value.length - pos); } catch(e) {}
+    last = which; calc();
+  });
+}
+live(vnd, "vnd"); live(krw, "krw");
+rateIn.addEventListener("change", () => {
+  const r = Number(rateIn.value);
+  if (r > 0) { const d = new Date(); ovr = {r, when:`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}; try { localStorage.setItem(KEY, JSON.stringify(ovr)); } catch(e) {} }
+  else { ovr = null; try { localStorage.removeItem(KEY); } catch(e) {} }
+  render();
+});
+$("reset").addEventListener("click", () => { ovr = null; try { localStorage.removeItem(KEY); } catch(e) {} render(); });
+$("clear").addEventListener("click", () => { vnd.value = ""; krw.value = ""; last = "vnd"; vnd.focus(); });
+const Q = [10000, 50000, 100000, 200000, 500000, 1000000];
+$("quick").innerHTML = Q.map(v => `<button type="button" data-v="${v}">${v/10000}만동</button>`).join("");
+$("quick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; vnd.value = fmt(+b.dataset.v); last = "vnd"; calc(); });
+render(); loadRate();
+const TALK = [
+ {c:"기본 인사", p:[["안녕하세요","Xin chào","씬 짜오"],["감사합니다","Cảm ơn","깜 언"],["죄송합니다 · 실례합니다","Xin lỗi","씬 로이"],["네","Dạ","자"],["아니요","Không","콩"],["괜찮아요, 필요 없어요","Không cần, cảm ơn","콩 껀, 깜 언"],["잘 모르겠어요","Tôi không hiểu","또이 콩 히에우"],["영어 할 줄 아세요?","Bạn nói tiếng Anh được không?","반 노이 띠엥 아잉 드억 콩"],["안녕히 계세요","Tạm biệt","땀 비엣"]]},
+ {c:"식당", p:[["고수 빼 주세요","Không cho rau mùi","콩 쪼 자우 무이"],["맵지 않게 해 주세요","Không cay","콩 까이"],["이거 주세요","Cho tôi cái này","쪼 또이 까이 나이"],["물 주세요","Cho tôi nước","쪼 또이 느억"],["맥주 주세요","Cho tôi bia","쪼 또이 비아"],["얼음 빼 주세요","Không đá","콩 다"],["땅콩 알레르기가 있어요","Tôi bị dị ứng đậu phộng","또이 비 지 응 더우 퐁"],["해산물 알레르기가 있어요","Tôi bị dị ứng hải sản","또이 비 지 응 하이 산"],["포장해 주세요","Mang về","망 베"],["맛있어요","Ngon quá","응온 꽈"],["계산해 주세요","Tính tiền","띤 띠엔"]]},
+ {c:"쇼핑 · 이동", p:[["얼마예요?","Cái này bao nhiêu tiền?","까이 나이 바오 니에우 띠엔"],["너무 비싸요","Đắt quá","닷 꽈"],["좀 깎아 주세요","Giảm giá được không?","잠 자 드억 콩"],["미터기로 가 주세요","Đi bằng đồng hồ","디 방 동 호"],["이 호텔로 가 주세요","Cho tôi đến khách sạn này","쪼 또이 덴 카익 산 나이"],["여기서 세워 주세요","Dừng ở đây","증 어 더이"],["화장실이 어디예요?","Nhà vệ sinh ở đâu?","냐 베 씽 어 더우"],["와이파이 비밀번호가 뭐예요?","Mật khẩu wifi là gì?","멋 커우 와이파이 라 지"]]},
+ {c:"긴급", p:[["도와주세요!","Giúp tôi với!","줍 또이 버이"],["아파요","Tôi bị đau","또이 비 다우"],["병원에 가야 해요","Tôi cần đến bệnh viện","또이 껀 덴 벤 비엔"],["약국이 어디예요?","Nhà thuốc ở đâu?","냐 투옥 어 더우"],["경찰을 불러 주세요","Gọi công an giúp tôi","고이 꽁 안 줍 또이"],["여권을 잃어버렸어요","Tôi bị mất hộ chiếu","또이 비 멋 호 찌에우"]]}
+];
+let tk = 0;
+function renderTalk() {
+  $("talkTabs").innerHTML = TALK.map((t, i) => `<button type="button" data-i="${i}" class="${i===tk?'on':''}">${esc(t.c)}</button>`).join("");
+  $("talkList").innerHTML = TALK[tk].p.map((p, i) => `<button type="button" data-i="${i}"><span class="k">${esc(p[0])}</span><span class="v" lang="vi">${esc(p[1])}</span><span class="p">${esc(p[2])}</span></button>`).join("");
+}
+$("talkTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tk = +b.dataset.i; renderTalk(); } });
+$("talkList").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const p = TALK[tk].p[+b.dataset.i]; $("bigKo").textContent = p[0]; $("bigVi").textContent = p[1]; $("bigPr").textContent = p[2]; $("big").showModal(); });
+$("bigX").addEventListener("click", () => $("big").close());
+$("big").addEventListener("click", e => { if (e.target === $("big")) $("big").close(); });
+renderTalk();
+const tabs=[...document.querySelectorAll(".tabbar a")];
+const tabIO=new IntersectionObserver(es=>{for(const e of es) if(e.isIntersecting) tabs.forEach(a=>a.classList.toggle("on",a.dataset.s===e.target.id));},{rootMargin:"-40% 0px -55% 0px"});
+["docs","resorts","talk","fx"].forEach(id=>{const el=$(id); if(el) tabIO.observe(el);});
+}
+</script>
+</body>
+</html>
