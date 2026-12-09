@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="로니쀼-나트랑여행지갑">
 <meta name="twitter:description" content="항공권과 숙소 확인서, 리조트 정보, 동↔원 환율을 한 화면에서.">
 <meta name="twitter:image" content="https://jhyung275-cmyk.github.io/new_vietnam/og-image-v2.jpg">
-<meta name="claude:search" content="베트남 나트랑 여행을 위한 한 페이지 여행 지갑. 항공권, 숙소 예약확인서 등 여행 서류를 종류별 칼럼으로 모아 버튼 하나로 열 수 있고, 알리부 리조트와 퓨전 리조트 깜란 정보 링크, 환율 API로 매일 갱신되는 베트남 동·원화 환율 계산기가 있다. 흰 바탕의 깔끔한 모바일 앱 스타일로, 휴대폰에서는 하단 탭바로 이동한다.">
+<meta name="claude:search" content="베트남 나트랑 여행을 위한 한 페이지 여행 지갑. 항공권, 숙소 예약확인서 등 여행 서류를 종류별 칼럼으로 모아 버튼 하나로 열 수 있고, 숙소별 체크인·체크아웃 한 줄 타임라인, 알리부 리조트와 퓨전 리조트 깜란 정보 링크, 환율 API로 매일 갱신되는 베트남 동·원화 환율 계산기가 있다. 흰 바탕의 깔끔한 모바일 앱 스타일로, 휴대폰에서는 하단 탭바로 이동한다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
 /* VOICE: 깔끔하고 가벼운 여행 앱 — 현지에서 한 손으로 쓰는 도구
@@ -138,11 +138,20 @@ h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 6px;font-weight:7
 .rs dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:14px;background:var(--sf);border-radius:14px;padding:14px 16px}
 .rs dt{color:var(--mute)}.rs dd{margin:0;font-weight:500}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links .btn{flex:1}
-@media(max-width:760px){.resorts{grid-template-columns:1fr}}
+.tl{margin:0 0 22px;max-width:980px}
+.tl img{display:block;width:100%;height:auto;border-radius:20px}
+@media(max-width:760px){.resorts{grid-template-columns:1fr}.tl{margin-bottom:16px}.tl img{border-radius:16px}}
 </style>
 <section id="resorts"><div class="wrap">
   <h2>숙소 안내</h2>
   <p class="lede">알리부는 나트랑 시내 북쪽, 퓨전은 공항 가까운 깜란 반도에 있어 차로 1시간쯤 떨어져 있습니다.</p>
+  <figure class="tl">
+    <picture>
+      <source srcset="resort-timeline-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="resort-timeline.png" width="2000" height="1000" loading="lazy" decoding="async"
+           alt="숙소별 체크인·체크아웃 타임라인 — 디 엠피리언: 12/26(토) 14:00 체크인, 12/27(일) 12:00 체크아웃(12/27 01~02시 입실) · 알리부 리조트: 12/27(일) 14:00 체크인, 12/29(화) 12:00 체크아웃 · 퓨전 리조트: 12/29(화) 15:00 체크인, 1/1(금) 12:00 체크아웃, 귀국편 1/2(토) 00:55">
+    </picture>
+  </figure>
   <div class="resorts" id="resortGrid"></div>
   <p class="note">호텔 예약 사이트와 리조트 안내를 바탕으로 정리했습니다. 체크인 시간 등은 예약확인서가 우선입니다.</p>
 </div></section>
