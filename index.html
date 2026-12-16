@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="로니쀼-나트랑여행지갑">
 <meta name="twitter:description" content="항공권과 숙소 확인서, 리조트 정보, 동↔원 환율을 한 화면에서.">
 <meta name="twitter:image" content="https://jhyung275-cmyk.github.io/new_vietnam/og-image-v2.jpg">
-<meta name="claude:search" content="베트남 나트랑 여행을 위한 한 페이지 여행 지갑. 항공권, 숙소 예약확인서 등 여행 서류를 종류별 칼럼으로 모아 버튼 하나로 열 수 있고, 숙소별 체크인·체크아웃 한 줄 타임라인, 알리부 리조트와 퓨전 리조트 깜란 정보 링크, 확정된 브이스파 12/29 커플 마사지 예약(픽업·샌딩·금액) 카드, Open-Meteo API로 접속 시 갱신되는 나트랑 현재 날씨와 여행 기간(12/26~1/2) 16일 예보·옷차림 팁, 환율 API로 매일 갱신되는 베트남 동·원화 환율 계산기가 있다. 흰 바탕의 깔끔한 모바일 앱 스타일로, 휴대폰에서는 하단 탭바로 이동한다.">
+<meta name="claude:search" content="베트남 나트랑 여행을 위한 한 페이지 여행 지갑. 항공권, 숙소 예약확인서 등 여행 서류를 종류별 칼럼으로 모아 버튼 하나로 열 수 있고, 숙소별 체크인·체크아웃 한 줄 타임라인, 알리부 리조트와 퓨전 리조트 깜란 정보 링크, 확정된 브이스파 12/29 커플 마사지 예약(픽업·샌딩·금액) 카드, Open-Meteo API로 접속 시 갱신되는 나트랑 현재 날씨와 여행 기간(12/26~1/2)을 포함한 16일 예보, 그 이후는 평년 기후 참고 카드로 이어지는 다음 주 날씨·옷차림 팁, 환율 API로 매일 갱신되는 베트남 동·원화 환율 계산기가 있다. 흰 바탕의 깔끔한 모바일 앱 스타일로, 휴대폰에서는 하단 탭바로 이동한다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
 /* VOICE: 깔끔하고 가벼운 여행 앱 — 현지에서 한 손으로 쓰는 도구
@@ -253,18 +253,35 @@ h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 6px;font-weight:7
 .ref .item b{font-size:13.5px}
 .ref .item p{margin:0;font-size:14px;line-height:1.55}
 .wxfore[hidden]{display:none}
-.wxhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.wxhd{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:22px 0 10px}
 .wxhd h3{margin:0;font-size:17px}
 .legend{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--mute)}
 .legend i{width:10px;height:10px;border-radius:3px;background:var(--blue-s);border:1px solid color-mix(in srgb,var(--blue) 30%,transparent);display:inline-block}
-.days{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}
-.day{border:1px solid var(--line);border-radius:14px;padding:10px 2px;display:grid;justify-items:center;gap:2px;text-align:center}
+.legend.cl i{background:var(--sf);border:1px dashed var(--mute)}
+.wxhint{font-size:12px;font-weight:600;color:var(--mute);margin-left:auto}
+.wxhint[hidden]{display:none}
+.wxnav{display:inline-flex;gap:4px}
+.wxnav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px/1 inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0 0 2px}
+.wxnav button:hover:not([disabled]){background:var(--sf)}
+.wxnav button[disabled]{opacity:.32;cursor:default}
+.wxcar{position:relative}
+.wxcar::before,.wxcar::after{content:"";position:absolute;top:0;bottom:8px;width:28px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:1}
+.wxcar::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.wxcar::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.wxcar.l::before,.wxcar.r::after{opacity:1}
+.days{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.days::-webkit-scrollbar{height:6px}
+.days::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.days::-webkit-scrollbar-track{background:transparent}
+.day{flex:0 0 68px;width:68px;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:10px 2px;display:grid;justify-items:center;gap:2px;text-align:center;background:var(--bg)}
 .day .dw{font-size:11.5px;font-weight:600;color:var(--mute)}
 .day .dt{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
 .day .ic{font-size:19px;line-height:1.4}
 .day .hi{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 .day .lo{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .day .pp{font-size:11px;font-weight:600;color:var(--blue);min-height:14px;font-variant-numeric:tabular-nums}
+.day.climo{border-style:dashed;background:var(--sf)}
+.day.climo .pp{color:var(--mute);font-weight:700}
 .day.on{background:var(--blue-s);border-color:transparent}
 .day.on .dw{color:var(--blue)}
 .look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
@@ -276,9 +293,6 @@ h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 6px;font-weight:7
 .lk li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
 @media(max-width:900px){
   .wx{grid-template-columns:1fr}
-  .days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-  .days::-webkit-scrollbar{display:none}
-  .day{flex:none;width:72px}
   .look{grid-template-columns:1fr}
   .wxhd{margin-top:18px}
 }
@@ -289,7 +303,7 @@ h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 6px;font-weight:7
 </style>
 <section id="weather"><div class="wrap">
   <h2>나트랑 날씨</h2>
-  <p class="lede">여행은 12/26(토)~1/2(토) 7박 8일. 접속할 때마다 Open-Meteo에서 지금 기온과 16일 예보를 새로 받아옵니다.</p>
+  <p class="lede">여행은 12/26(토)~1/2(토) 7박 8일. 접속할 때마다 Open-Meteo에서 지금 기온과 16일 예보를 새로 받아오고, 그 이후는 평년 기후 참고 카드로 이어서 다음 주까지 보여줍니다.</p>
   <div class="wx">
     <article class="wn">
       <div class="hd">
@@ -314,8 +328,14 @@ h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 6px;font-weight:7
     </article>
   </div>
   <div class="wxfore" id="wxFore" hidden>
-    <div class="wxhd"><h3>여행 기간 예보</h3><span class="legend"><i></i>여행 기간 12/26~1/2</span></div>
-    <div class="days" id="wxDays"></div>
+    <div class="wxhd">
+      <h3>날짜별 예보</h3>
+      <span class="legend"><i></i>여행 기간 12/26~1/2</span>
+      <span class="legend cl"><i></i>16일 이후는 평년 참고</span>
+      <span class="wxhint" id="wxHint">옆으로 밀어 다음 주까지 보기</span>
+      <div class="wxnav"><button type="button" id="wxPrev" aria-label="이전 날짜 보기" title="이전 날짜">‹</button><button type="button" id="wxNext" aria-label="다음 날짜 보기" title="다음 날짜">›</button></div>
+    </div>
+    <div class="wxcar" id="wxCar"><div class="days" id="wxDays" tabindex="0" role="group" aria-label="날짜별 날씨 예보, 옆으로 스크롤"></div></div>
   </div>
   <p class="note" id="wxNote">예보는 Open-Meteo 기준입니다. 현지 사정에 따라 달라질 수 있어요.</p>
   <div class="look">
@@ -560,6 +580,11 @@ renderTalk();
    실패해도 위 '출발 전 참고 예보'가 남아 있고, 새로고침 버튼으로 바로 다시 시도합니다. */
 const WX_URL = "https://api.open-meteo.com/v1/forecast?latitude=12.2388&longitude=109.1967&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FHo_Chi_Minh&forecast_days=16";
 const WX_TRIP = ["2026-12-26", "2027-01-02"];
+const WX_REF_END = "2027-01-10"; // 16일 실시간 예보가 닿지 않는 날은 이날(일요일)까지 평년 참고 카드로 채워 옆으로 스크롤
+// 나트랑 1월 평년(1991~2020, 기상청·세계기상기구): 낮 최고 약 27.2°C · 아침 최저 약 21.9°C
+const WX_CLIMO = { hi: 27, lo: 22, ic: "🌤️", cond: "맑음·구름 조금" };
+const wxISO = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+function wxAddDays(t, n) { const dt = new Date(t + "T00:00:00"); dt.setDate(dt.getDate() + n); return wxISO(dt); }
 const WCODE = {0:["맑음","☀️"],1:["대체로 맑음","🌤️"],2:["구름 조금","⛅"],3:["흐림","☁️"],45:["안개","🌫️"],48:["안개","🌫️"],51:["약한 이슬비","🌦️"],53:["이슬비","🌦️"],55:["이슬비","🌦️"],56:["어는 이슬비","🌧️"],57:["어는 이슬비","🌧️"],61:["약한 비","🌦️"],63:["비","🌧️"],65:["강한 비","🌧️"],66:["어는 비","🌧️"],67:["어는 비","🌧️"],71:["약한 눈","🌨️"],73:["눈","🌨️"],75:["강한 눈","🌨️"],77:["눈발","🌨️"],80:["약한 소나기","🌦️"],81:["소나기","🌦️"],82:["강한 소나기","🌧️"],85:["눈 소나기","🌨️"],86:["눈 소나기","🌨️"],95:["뇌우","⛈️"],96:["뇌우·우박","⛈️"],99:["뇌우·우박","⛈️"]};
 const WD = ["일","월","화","수","목","금","토"];
 const wcode = c => WCODE[c] || ["날씨","🌡️"];
@@ -588,21 +613,42 @@ function wxRender(d) {
   }
   const days = Array.isArray(dl.time) ? dl.time : [];
   if (days.length && Array.isArray(dl.temperature_2m_max)) {
-    $("wxDays").innerHTML = days.map((t, i) => {
+    const cards = days.map((t, i) => {
       const [cond, ic] = wcode(dl.weather_code[i]);
-      const dt = new Date(t + "T00:00:00");
-      const on = t >= WX_TRIP[0] && t <= WX_TRIP[1];
       const H = dl.temperature_2m_max[i], L = dl.temperature_2m_min[i];
       const hasT = typeof H === "number" && typeof L === "number";
-      const hi = hasT ? Math.round(H) + "°" : "—", lo = hasT ? Math.round(L) + "°" : "—";
       const pp = dl.precipitation_probability_max ? dl.precipitation_probability_max[i] : null;
-      const label = `${dt.getMonth()+1}월 ${dt.getDate()}일 ${WD[dt.getDay()]}요일 ${on ? "(여행 중) " : ""}${hasT ? cond + ", 최고 " + Math.round(H) + "도 최저 " + Math.round(L) + "도" : "기온 예보 없음"}${pp == null ? "" : ", 강수확률 " + Math.round(pp) + "퍼센트"}`;
-      return `<div class="day${on ? " on" : ""}" aria-label="${esc(label)}"><span class="dw" aria-hidden="true">${WD[dt.getDay()]}</span><span class="dt" aria-hidden="true">${dt.getMonth()+1}/${dt.getDate()}</span><span class="ic" aria-hidden="true">${hasT ? ic : "·"}</span><b class="hi" aria-hidden="true">${hi}</b><span class="lo" aria-hidden="true">${lo}</span><span class="pp" aria-hidden="true">${pp == null ? "" : Math.round(pp) + "%"}</span></div>`;
-    }).join("");
+      return wxDayHtml({ t, ic: hasT ? ic : "·", hi: hasT ? Math.round(H) + "°" : "—", lo: hasT ? Math.round(L) + "°" : "—", pp: pp == null ? "" : Math.round(pp) + "%", cond: hasT ? cond : "", h: H, l: L, ppv: pp, live: true });
+    });
+    // 실시간 예보가 끝나는 다음 날부터 평년 참고 카드로 이어 붙임. 날이 지나 그 날짜가 예보 범위에 들어오면 자동으로 실시간 값으로 바뀜.
+    const lastLive = days[days.length - 1];
+    const end = [WX_REF_END, wxAddDays(lastLive, 7)].sort().pop();
+    for (let t = wxAddDays(lastLive, 1), n = 0; t <= end && n < 40; t = wxAddDays(t, 1), n++) {
+      cards.push(wxDayHtml({ t, ic: WX_CLIMO.ic, hi: WX_CLIMO.hi + "°", lo: WX_CLIMO.lo + "°", pp: "평년", cond: WX_CLIMO.cond, h: WX_CLIMO.hi, l: WX_CLIMO.lo, ppv: null, live: false }));
+    }
+    $("wxDays").innerHTML = cards.join("");
     $("wxFore").hidden = false;
-    $("wxNote").textContent = "예보는 Open-Meteo 기준입니다. 파란 날짜가 여행 기간(12/26~1/2)이고, 현지 사정에 따라 달라질 수 있어요.";
+    wxNavSync(true);
+    $("wxNote").textContent = "예보는 Open-Meteo 기준입니다. 파란 날짜가 여행 기간(12/26~1/2)이고, 점선 카드(평년)는 16일 예보 다음 날부터를 나트랑 평년 기후로 채운 참고치예요. 현지 사정에 따라 달라질 수 있어요.";
   }
   $("wxRef").classList.remove("alert");
+}
+function wxDayHtml(o) {
+  const dt = new Date(o.t + "T00:00:00");
+  const on = o.t >= WX_TRIP[0] && o.t <= WX_TRIP[1];
+  const md = `${dt.getMonth()+1}월 ${dt.getDate()}일 ${WD[dt.getDay()]}요일`;
+  const label = o.live
+    ? `${md} ${on ? "(여행 중) " : ""}${o.cond ? o.cond + ", 최고 " + Math.round(o.h) + "도 최저 " + Math.round(o.l) + "도" : "기온 예보 없음"}${o.ppv == null ? "" : ", 강수확률 " + Math.round(o.ppv) + "퍼센트"}`
+    : `${md} ${on ? "(여행 중) " : ""}평년 참고, ${o.cond}, 낮 ${o.h} 밤 ${o.l}`;
+  return `<div class="day${o.live ? "" : " climo"}${on ? " on" : ""}" aria-label="${esc(label)}"><span class="dw" aria-hidden="true">${WD[dt.getDay()]}</span><span class="dt" aria-hidden="true">${dt.getMonth()+1}/${dt.getDate()}</span><span class="ic" aria-hidden="true">${o.ic}</span><b class="hi" aria-hidden="true">${o.hi}</b><span class="lo" aria-hidden="true">${o.lo}</span><span class="pp" aria-hidden="true">${o.pp}</span></div>`;
+}
+function wxNavSync(reset) {
+  const sc = $("wxDays"), max = sc.scrollWidth - sc.clientWidth;
+  if (reset === true) sc.scrollLeft = 0;
+  const canL = sc.scrollLeft > 2, canR = sc.scrollLeft < max - 2;
+  $("wxPrev").disabled = !canL; $("wxNext").disabled = !canR;
+  $("wxCar").classList.toggle("l", canL); $("wxCar").classList.toggle("r", canR);
+  $("wxHint").hidden = max <= 2;
 }
 function wxFail() {
   $("wxCond").textContent = "실시간 예보를 못 불러왔어요";
@@ -635,6 +681,10 @@ async function loadWx() {
   }
 }
 $("wxReload").addEventListener("click", loadWx);
+$("wxPrev").addEventListener("click", () => $("wxDays").scrollBy({ left: -Math.max(218, Math.round($("wxDays").clientWidth * .7)), behavior: "smooth" }));
+$("wxNext").addEventListener("click", () => $("wxDays").scrollBy({ left: Math.max(218, Math.round($("wxDays").clientWidth * .7)), behavior: "smooth" }));
+$("wxDays").addEventListener("scroll", () => wxNavSync(), { passive: true });
+window.addEventListener("resize", () => wxNavSync());
 window.addEventListener("online", () => { if ($("wxSt").classList.contains("off")) loadWx(); });
 loadWx();
 
