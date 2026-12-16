@@ -33,6 +33,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
 h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 6px;font-weight:700}.lede{color:var(--mute);margin:0 0 24px;font-size:15px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:0;font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;background:var(--blue);color:#fff;transition:filter .15s}.btn:hover{filter:brightness(.95)}
 .btn.soft{background:var(--blue-s);color:var(--blue)}.btn.gray{background:var(--sf);color:var(--ink)}.btn[aria-disabled=true]{background:var(--sf);color:var(--mute);cursor:default;filter:none}
+.btn[hidden]{display:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -568,7 +569,7 @@ function wxStamp() {
   if (!wxAt) return;
   const s = Math.round((Date.now() - wxAt) / 1000);
   const rel = s < 45 ? "방금 업데이트됨" : s < 3600 ? Math.round(s / 60) + "분 전 업데이트됨" : Math.round(s / 3600) + "시간 전 업데이트됨";
-  $("wxUpd").textContent = `${rel} · ${clock(wxAt, "Asia/Seoul")} KST · 현지 ${clock(wxAt, "Asia/Ho_Chi_Minh")}`;
+  $("wxUpd").textContent = `${rel} · ${clock(wxAt, "Asia/Seoul")} KST`;
 }
 setInterval(wxStamp, 30000);
 function wxRender(d) {
@@ -583,7 +584,7 @@ function wxRender(d) {
     $("wxHum").textContent = typeof c.relative_humidity_2m === "number" ? Math.round(c.relative_humidity_2m) + "%" : "—";
     $("wxWind").textContent = typeof c.wind_speed_10m === "number" ? Math.round(c.wind_speed_10m) + "km/h" : "—";
     $("wxSt").textContent = "실시간"; $("wxSt").className = "st";
-    $("wxSrc").textContent = "Open-Meteo · 현지 " + (c.time ? String(c.time).slice(11, 16) : "―") + " 관측";
+    $("wxSrc").textContent = "Open-Meteo · 나트랑 현지 " + (c.time ? String(c.time).slice(11, 16) : "―") + " 관측";
   }
   const days = Array.isArray(dl.time) ? dl.time : [];
   if (days.length && Array.isArray(dl.temperature_2m_max)) {
