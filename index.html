@@ -591,10 +591,12 @@ function wxRender(d) {
       const [cond, ic] = wcode(dl.weather_code[i]);
       const dt = new Date(t + "T00:00:00");
       const on = t >= WX_TRIP[0] && t <= WX_TRIP[1];
-      const hi = Math.round(dl.temperature_2m_max[i]), lo = Math.round(dl.temperature_2m_min[i]);
+      const H = dl.temperature_2m_max[i], L = dl.temperature_2m_min[i];
+      const hasT = typeof H === "number" && typeof L === "number";
+      const hi = hasT ? Math.round(H) + "°" : "—", lo = hasT ? Math.round(L) + "°" : "—";
       const pp = dl.precipitation_probability_max ? dl.precipitation_probability_max[i] : null;
-      const label = `${dt.getMonth()+1}월 ${dt.getDate()}일 ${WD[dt.getDay()]}요일 ${on ? "(여행 중) " : ""}${cond}, 최고 ${hi}도 최저 ${lo}도${pp == null ? "" : ", 강수확률 " + Math.round(pp) + "퍼센트"}`;
-      return `<div class="day${on ? " on" : ""}" aria-label="${esc(label)}"><span class="dw" aria-hidden="true">${WD[dt.getDay()]}</span><span class="dt" aria-hidden="true">${dt.getMonth()+1}/${dt.getDate()}</span><span class="ic" aria-hidden="true">${ic}</span><b class="hi" aria-hidden="true">${hi}°</b><span class="lo" aria-hidden="true">${lo}°</span><span class="pp" aria-hidden="true">${pp == null ? "" : Math.round(pp) + "%"}</span></div>`;
+      const label = `${dt.getMonth()+1}월 ${dt.getDate()}일 ${WD[dt.getDay()]}요일 ${on ? "(여행 중) " : ""}${hasT ? cond + ", 최고 " + Math.round(H) + "도 최저 " + Math.round(L) + "도" : "기온 예보 없음"}${pp == null ? "" : ", 강수확률 " + Math.round(pp) + "퍼센트"}`;
+      return `<div class="day${on ? " on" : ""}" aria-label="${esc(label)}"><span class="dw" aria-hidden="true">${WD[dt.getDay()]}</span><span class="dt" aria-hidden="true">${dt.getMonth()+1}/${dt.getDate()}</span><span class="ic" aria-hidden="true">${hasT ? ic : "·"}</span><b class="hi" aria-hidden="true">${hi}</b><span class="lo" aria-hidden="true">${lo}</span><span class="pp" aria-hidden="true">${pp == null ? "" : Math.round(pp) + "%"}</span></div>`;
     }).join("");
     $("wxFore").hidden = false;
     $("wxNote").textContent = "예보는 Open-Meteo 기준입니다. 파란 날짜가 여행 기간(12/26~1/2)이고, 현지 사정에 따라 달라질 수 있어요.";
